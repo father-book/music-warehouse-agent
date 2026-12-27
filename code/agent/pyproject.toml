@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "music-warehouse-agent"
+version = "1.0.0"
+description = "音乐数仓问数 Agent（LangGraph 十节点图 + 语义层混合检索 + 治理面）"
+requires-python = ">=3.11"
+dependencies = [
+    "pymysql>=1.0",
+    "PyYAML>=6.0",
+    "langgraph==1.1.2",
+    "langchain-core>=0.3",
+    "httpx>=0.27",
+    "sqlglot>=6.3",
+    "pydantic>=2.7,<3",
+]
+
+[project.optional-dependencies]
+web = ["fastapi>=0.110", "uvicorn>=0.29", "starlette>=0.36"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src", ".."]
+include = ["agent*", "governance*"]

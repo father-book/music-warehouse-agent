@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1020" viewBox="0 0 1680 1020">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker></defs>
+<rect width="1680" height="1020" fill="#ffffff"/>
+<text x="50" y="50" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="26" font-weight="bold" fill="#0f172a">音乐流媒体数仓 · 实时 + 离线双链路架构</text>
+<text x="50" y="78" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="normal" fill="#64748b">v10.1  |  Flink 4 作业 · Doris 31 表 · Hive 31 表 × 31 天 · 批流同源同表名</text>
+<rect x="50" y="100" width="560" height="36" rx="8" fill="#eff6ff"/>
+<text x="330.0" y="124" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold" fill="#1d4ed8">实时链路 · 秒级（Flink + Doris）</text>
+<rect x="650" y="100" width="380" height="36" rx="8" fill="#f8fafc"/>
+<text x="840.0" y="124" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold" fill="#334155">共享层</text>
+<rect x="1070" y="100" width="560" height="36" rx="8" fill="#f0fdf4"/>
+<text x="1350.0" y="124" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold" fill="#15803d">离线链路 · T+1（Hive + Spark）</text>
+<rect x="50" y="160" width="560" height="62" rx="9" ry="9" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="330.0" y="185.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">造数器  gen_events.py</text>
+<text x="330.0" y="201.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">26 类事件 · 跳出率 22% · 发送时时间戳右移</text>
+<rect x="50" y="240" width="560" height="62" rx="9" ry="9" fill="#fff7ed" stroke="#f97316" stroke-width="1.6"/>
+<text x="330.0" y="265.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">Kafka  music_events</text>
+<text x="330.0" y="281.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">原始埋点 topic · 12 分区</text>
+<rect x="50" y="320" width="560" height="62" rx="9" ry="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="330.0" y="345.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">作业A  rt_job_a_ods  →  Kafka ods_music_event</text>
+<text x="330.0" y="361.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">格式校验 · 脏数据侧输出到 dwd_quality_error</text>
+<rect x="50" y="400" width="560" height="62" rx="9" ry="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="330.0" y="418.1" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">作业B  rt_job_b_dwd</text>
+<text x="330.0" y="434.3" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">清洗 · HBase 维表打宽 · 分流 11 张明细表</text>
+<text x="330.0" y="449.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">出两个 topic：dwd_play_end / dwd_skip</text>
+<rect x="50" y="480" width="560" height="62" rx="9" ry="9" fill="#fefce8" stroke="#ca8a04" stroke-width="2.4"/>
+<text x="330.0" y="505.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">v_play_term  播放终止口径视图</text>
+<text x="330.0" y="521.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">= dwd_play_end ∪ dwd_skip  （UNION ALL，不是相加）</text>
+<rect x="50" y="560" width="560" height="62" rx="9" ry="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="330.0" y="585.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">作业C  rt_job_c_dws</text>
+<text x="330.0" y="601.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">1min / 5min 窗口 · 读 v_play_term 算完播率与切歌率</text>
+<rect x="50" y="640" width="560" height="62" rx="9" ry="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="330.0" y="665.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">作业D  rt_job_d_ads</text>
+<text x="330.0" y="681.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">10min 热榜 / 省份占比 / 会话跳出 / 商业化日报</text>
+<rect x="50" y="720" width="560" height="62" rx="9" ry="9" fill="#faf5ff" stroke="#a855f7" stroke-width="1.6"/>
+<text x="330.0" y="745.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">Doris  music_dw</text>
+<text x="330.0" y="761.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">DWD 11 表 · DWS 3 表 · ADS 7 表（日分区 + 动态 TTL）</text>
+<rect x="50" y="800" width="560" height="62" rx="9" ry="9" fill="#fdf2f8" stroke="#db2777" stroke-width="1.6"/>
+<text x="330.0" y="825.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">实时大屏  Flask :5000</text>
+<text x="330.0" y="841.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">ADS 超 12 分钟未更新 → 自动回退明细现算</text>
+<line x1="330.0" y1="223" x2="330.0" y2="237" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="330.0" y1="303" x2="330.0" y2="317" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="330.0" y1="383" x2="330.0" y2="397" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="330.0" y1="463" x2="330.0" y2="477" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="330.0" y1="543" x2="330.0" y2="557" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="330.0" y1="623" x2="330.0" y2="637" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="330.0" y1="703" x2="330.0" y2="717" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="330.0" y1="783" x2="330.0" y2="797" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="1070" y="160" width="560" height="62" rx="9" ry="9" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="1350.0" y="185.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">造数器  gen_offline_ods</text>
+<text x="1350.0" y="201.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">T+1 每日 100 万行 · 出生-死亡生命周期模型</text>
+<rect x="1070" y="240" width="560" height="62" rx="9" ry="9" fill="#fff7ed" stroke="#f97316" stroke-width="1.6"/>
+<text x="1350.0" y="265.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">Kafka  music_events</text>
+<text x="1350.0" y="281.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">与实时同源，同一个 topic</text>
+<rect x="1070" y="320" width="560" height="62" rx="9" ry="9" fill="#ecfeff" stroke="#0891b2" stroke-width="1.6"/>
+<text x="1350.0" y="345.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">Flume  →  landing</text>
+<text x="1350.0" y="361.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">HDFS /landing/music_event/dt=…/  原样 text.gz</text>
+<rect x="1070" y="400" width="560" height="62" rx="9" ry="9" fill="#ecfeff" stroke="#0891b2" stroke-width="1.6"/>
+<text x="1350.0" y="425.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">Spark  spark_landing_to_ods</text>
+<text x="1350.0" y="441.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">按 event_id 去重 · 转 ORC · 写 ODS 分区</text>
+<rect x="1070" y="480" width="560" height="62" rx="9" ry="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1350.0" y="505.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">Hive  ODS  ods_music_event</text>
+<text x="1350.0" y="521.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">31 分区（10-05 ~ 11-04）· 单日 99.99 万行</text>
+<rect x="1070" y="560" width="560" height="62" rx="9" ry="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1350.0" y="585.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">Hive  DWD  12 表</text>
+<text x="1350.0" y="601.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">03 / 04 / 11 号脚本 · 含 dwd_play_start、dwd_play_end、dwd_skip</text>
+<rect x="1070" y="640" width="560" height="62" rx="9" ry="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1350.0" y="665.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">Hive  DWS  7 表</text>
+<text x="1350.0" y="681.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">05 / 08 / 12 号脚本 · 歌曲·用户·曲风·省份·漏斗·搜索·收入</text>
+<rect x="1070" y="720" width="560" height="62" rx="9" ry="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1350.0" y="745.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">Hive  ADS  7 表</text>
+<text x="1350.0" y="761.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">09 / 12 号脚本 · 日报·榜单·留存·漏斗·收入·曲风·省份</text>
+<rect x="1070" y="800" width="560" height="62" rx="9" ry="9" fill="#fdf2f8" stroke="#db2777" stroke-width="1.6"/>
+<text x="1350.0" y="825.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a">Doris  music_offline  →  Datart :8080</text>
+<text x="1350.0" y="841.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.2" fill="#475569">sync_doris.py INSERT OVERWRITE · meta_metric 55 条</text>
+<line x1="1350.0" y1="223" x2="1350.0" y2="237" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="1350.0" y1="303" x2="1350.0" y2="317" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="1350.0" y1="383" x2="1350.0" y2="397" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="1350.0" y1="463" x2="1350.0" y2="477" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="1350.0" y1="543" x2="1350.0" y2="557" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="1350.0" y1="623" x2="1350.0" y2="637" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="1350.0" y1="703" x2="1350.0" y2="717" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="1350.0" y1="783" x2="1350.0" y2="797" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="650" y="400" width="380" height="62" rx="9" ry="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="840.0" y="425.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a">HBase  维表</text>
+<text x="840.0" y="441.3" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.4" fill="#475569">dim_user / dim_song / dim_artist / dim_album / dim_playlist</text>
+<line x1="650" y1="431.0" x2="614" y2="431.0" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<rect x="650" y="480" width="380" height="62" rx="9" ry="9" fill="#fefce8" stroke="#ca8a04" stroke-width="2.2"/>
+<text x="840.0" y="505.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a">meta_metric  指标字典</text>
+<text x="840.0" y="521.3" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.4" fill="#475569">55 条口径定义 · 实时与离线共用同一份</text>
+<rect x="650" y="560" width="380" height="62" rx="9" ry="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="840.0" y="585.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a">Hive  dim_*  3 表</text>
+<text x="840.0" y="601.3" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.4" fill="#475569">dim_date / dim_song / dim_user（离线维度快照）</text>
+<line x1="1030" y1="591.0" x2="1066" y2="591.0" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<rect x="650" y="720" width="380" height="62" rx="9" ry="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="840.0" y="745.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a">Doris  dim_*  6 表</text>
+<text x="840.0" y="761.3" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.4" fill="#475569">song 1486 · user 105,000 · playlist_song 16,440</text>
+<line x1="650" y1="751.0" x2="614" y2="751.0" stroke="#94a3b8" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<rect x="50" y="878" width="1580" height="74" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="78" y="909" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14.5" font-weight="bold" fill="#334155">数据治理</text>
+<text x="78" y="931" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" font-weight="normal" fill="#64748b">异常不进主链路，单独沉淀</text>
+<rect x="300" y="895" width="5" height="40" rx="2.5" fill="#ef4444"/>
+<text x="314" y="912" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">dwd_quality_error</text>
+<text x="314" y="930" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10.8" font-weight="normal" fill="#64748b">规则命中异常 · 实时 1.14%</text>
+<rect x="558" y="895" width="5" height="40" rx="2.5" fill="#f59e0b"/>
+<text x="572" y="912" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">dwd_unrouted</text>
+<text x="572" y="930" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10.8" font-weight="normal" fill="#64748b">未建明细的 15 类事件</text>
+<rect x="816" y="895" width="5" height="40" rx="2.5" fill="#3b82f6"/>
+<text x="830" y="912" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">ops_job_health</text>
+<text x="830" y="930" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10.8" font-weight="normal" fill="#64748b">作业状态 · Kafka 积压</text>
+<rect x="1074" y="895" width="5" height="40" rx="2.5" fill="#8b5cf6"/>
+<text x="1088" y="912" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">ops_data_quality</text>
+<text x="1088" y="930" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10.8" font-weight="normal" fill="#64748b">每分钟异常率 Top 规则</text>
+<rect x="1332" y="895" width="5" height="40" rx="2.5" fill="#0891b2"/>
+<text x="1346" y="912" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">ops_pipeline_latency</text>
+<text x="1346" y="930" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10.8" font-weight="normal" fill="#64748b">四层水位延迟</text>
+<text x="50" y="985" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" font-weight="normal" fill="#64748b">图例</text>
+<rect x="96" y="973" width="15" height="15" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="117" y="985" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" font-weight="normal" fill="#475569">造数 / 源</text>
+<rect x="213" y="973" width="15" height="15" rx="4" fill="#fff7ed" stroke="#f97316" stroke-width="1.6"/>
+<text x="234" y="985" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" font-weight="normal" fill="#475569">消息队列</text>
+<rect x="306" y="973" width="15" height="15" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="327" y="985" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" font-weight="normal" fill="#475569">Flink 算子</text>
+<rect x="447" y="973" width="15" height="15" rx="4" fill="#faf5ff" stroke="#a855f7" stroke-width="1.6"/>
+<text x="468" y="985" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" font-weight="normal" fill="#475569">Doris</text>
+<rect x="552" y="973" width="15" height="15" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="573" y="985" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" font-weight="normal" fill="#475569">Hive</text>
+<rect x="645" y="973" width="15" height="15" rx="4" fill="#ecfeff" stroke="#0891b2" stroke-width="1.6"/>
+<text x="666" y="985" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" font-weight="normal" fill="#475569">Spark / HDFS</text>
+<rect x="834" y="973" width="15" height="15" rx="4" fill="#fdf2f8" stroke="#db2777" stroke-width="1.6"/>
+<text x="855" y="985" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" font-weight="normal" fill="#475569">BI / 大屏</text>
+<rect x="963" y="973" width="15" height="15" rx="4" fill="#fefce8" stroke="#ca8a04" stroke-width="1.6"/>
+<text x="984" y="985" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" font-weight="normal" fill="#475569">关键口径</text>
+<rect x="1056" y="973" width="15" height="15" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="1077" y="985" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" font-weight="normal" fill="#475569">维度</text>
+</svg>
